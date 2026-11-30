@@ -74,6 +74,7 @@
             white-space: nowrap;
         }
         .column-info {
+            min-width: 0;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
@@ -90,6 +91,7 @@
             display: flex;
             align-items: center;
             gap: 16px;
+            flex-wrap: wrap;
             background-color: #f8f9fa;
         }
         .column-title {
@@ -140,6 +142,34 @@
             text-align: center; color: var(--text-muted);
             font-size: 0.8rem; margin-top: 40px; padding-bottom: 20px;
         }
+        /* C案：既存のカード・文字組みを保ち、IDの隣に登録済みサムネイルを加える。 */
+        .id-number { display: block; font-size: 1.05rem; }
+        .column-card.has-thumbnail {
+            display: grid;
+            grid-template-columns: 98px 200px minmax(0, 1fr) 112px;
+        }
+        .card-thumbnail {
+            display: flex; align-items: center; justify-content: center;
+            padding: 12px; background-color: #f8f9fa;
+            border-right: 1px solid var(--border);
+        }
+        .card-thumbnail img {
+            display: block; width: 176px; max-width: 100%; height: auto;
+            aspect-ratio: 16 / 9; object-fit: contain;
+        }
+        .card-thumbnail:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+        @media (max-width: 760px) {
+            .header { padding: 20px; }
+            .container { padding: 0 16px; margin: 28px auto; }
+            .column-card, .column-card.has-thumbnail {
+                display: grid; grid-template-columns: 98px minmax(0, 1fr);
+            }
+            .column-card > .column-info { grid-column: 2; }
+            .column-card.has-thumbnail > .column-info { grid-column: 1 / -1; }
+            .column-card > .status-wrapper { grid-column: 1 / -1; padding: 10px 16px; }
+            .card-top { padding: 16px 20px 12px; }
+            .card-bottom { gap: 8px 16px; }
+        }
     </style>
 </head>
 <body>
@@ -153,10 +183,11 @@
         <section class="month-section">
             <h2 class="month-header">2026年11月 公開予定分</h2>
             <ul class="column-list">
-                <li class="column-card">
+                <li class="column-card has-thumbnail">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2611-02</span>
+                        <span class="id-badge">ID:<span class="id-number">2611-02</span></span>
                     </div>
+                    <a class="card-thumbnail" href="./preview_2611-02.html" aria-label="2611-02の記事を開く"><img src="./images/2611-02/thumb-19.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></a>
                     <div class="column-info">
                         <div class="card-top">
                             <a href="./preview_2611-02.html" class="column-title">プロペラの細かな揺れは電子機器に何をする？ドローンに載せる機器の振動試験 東京都が始める、都市部でのドローン物流の実証から考える</a>
@@ -171,10 +202,11 @@
                         <span class="status-text">文書確認中</span>
                     </div>
                 </li>
-                <li class="column-card">
+                <li class="column-card has-thumbnail">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2611-01</span>
+                        <span class="id-badge">ID:<span class="id-number">2611-01</span></span>
                     </div>
+                    <a class="card-thumbnail" href="./preview_2611-01.html" aria-label="2611-01の記事を開く"><img src="./images/2611-01/thumb-19.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></a>
                     <div class="column-info">
                         <div class="card-top">
                             <a href="./preview_2611-01.html" class="column-title">冬になると振動が増える？寒さで硬くなる防振ゴムを、温度を変えながら揺らす試験</a>
@@ -197,7 +229,7 @@
             <ul class="column-list">
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2610-02</span>
+                        <span class="id-badge">ID:<span class="id-number">2610-02</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -215,7 +247,7 @@
                 </li>
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2610-01</span>
+                        <span class="id-badge">ID:<span class="id-number">2610-01</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -239,7 +271,7 @@
             <ul class="column-list">
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2609-02</span>
+                        <span class="id-badge">ID:<span class="id-number">2609-02</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -257,7 +289,7 @@
                 </li>
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2609-01</span>
+                        <span class="id-badge">ID:<span class="id-number">2609-01</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -281,7 +313,7 @@
             <ul class="column-list">
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2608-02</span>
+                        <span class="id-badge">ID:<span class="id-number">2608-02</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -299,7 +331,7 @@
                 </li>
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2608-01</span>
+                        <span class="id-badge">ID:<span class="id-number">2608-01</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -323,7 +355,7 @@
             <ul class="column-list">
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2607-02</span>
+                        <span class="id-badge">ID:<span class="id-number">2607-02</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -341,7 +373,7 @@
                 </li>
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2607-01</span>
+                        <span class="id-badge">ID:<span class="id-number">2607-01</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -365,7 +397,7 @@
             <ul class="column-list">
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2606-02</span>
+                        <span class="id-badge">ID:<span class="id-number">2606-02</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -383,7 +415,7 @@
                 </li>
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2606-01</span>
+                        <span class="id-badge">ID:<span class="id-number">2606-01</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -407,7 +439,7 @@
             <ul class="column-list">
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2605-02</span>
+                        <span class="id-badge">ID:<span class="id-number">2605-02</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -425,7 +457,7 @@
                 </li>
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2605-01</span>
+                        <span class="id-badge">ID:<span class="id-number">2605-01</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -449,7 +481,7 @@
             <ul class="column-list">
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2604-02</span>
+                        <span class="id-badge">ID:<span class="id-number">2604-02</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -467,7 +499,7 @@
                 </li>
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2604-01</span>
+                        <span class="id-badge">ID:<span class="id-number">2604-01</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -491,7 +523,7 @@
             <ul class="column-list">
                 <li class="column-card">
                     <div class="card-left">
-                        <span class="id-badge">ID:<br>2603-01</span>
+                        <span class="id-badge">ID:<span class="id-number">2603-01</span></span>
                     </div>
                     <div class="column-info">
                         <div class="card-top">
@@ -512,6 +544,6 @@
 
     </div>
 
-    <p class="footer-note">最終更新: 2026.11.30 17:20 ｜ このページは検索エンジンには表示されない限定公開ページです</p>
+    <p class="footer-note">最終更新: 2026.11.30 18:03 ｜ このページは検索エンジンには表示されない限定公開ページです</p>
 </body>
 </html>
